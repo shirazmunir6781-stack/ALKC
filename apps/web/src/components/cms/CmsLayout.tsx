@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { AlkcLogoMark } from "@/components/brand/AlkcLogoMark";
+import { CmsSignOutButton } from "@/components/cms/CmsSignOutButton";
 
 export function CmsLayout(props: {
   title: string;
@@ -33,10 +34,11 @@ export function CmsLayout(props: {
             </Link>
             <Link
               href="/studio"
-              className="inline-flex min-h-10 items-center justify-center rounded-[var(--radius-ui)] bg-[var(--color-primary)] px-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--color-accent)] transition-colors hover:bg-[rgba(27,58,45,0.92)]"
+              className="hidden min-h-10 items-center justify-center rounded-[var(--radius-ui)] border border-[rgba(191,160,106,0.4)] px-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--color-primary)] transition-colors hover:bg-[rgba(191,160,106,0.1)] sm:inline-flex"
             >
               Sanity Studio
             </Link>
+            <CmsSignOutButton />
           </div>
         </div>
       </header>

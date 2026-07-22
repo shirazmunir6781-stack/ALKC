@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isCmsAuthenticated } from "@/lib/cms-auth";
 import { writeClient, type CmsDocType } from "@/lib/sanity/cms";
 
 export const runtime = "nodejs";
@@ -12,6 +13,10 @@ function slugify(value: string) {
 }
 
 export async function POST(request: Request) {
+  if (!(await isCmsAuthenticated(request))) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   if (!process.env.SANITY_API_WRITE_TOKEN) {
     return NextResponse.json({ error: "Missing SANITY_API_WRITE_TOKEN" }, { status: 500 });
   }

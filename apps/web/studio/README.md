@@ -32,10 +32,15 @@ In Sanity Manage → API → CORS origins, add:
 
 Enable credentials if prompted.
 
-## 4. Admin panel
+## 4. Admin panel (password protected)
 
-- Local: http://localhost:3000/studio
-- Live: https://alkc.ae/studio
+Set `CMS_PASSWORD` in `.env.local` (and Vercel). Then open:
+
+- Local CMS: http://localhost:3000/cms
+- Local Studio: http://localhost:3000/studio
+- Live: https://alkc.ae/cms
+
+Unauthenticated visitors are redirected to `/cms/login`.
 
 ## 5. Seed initial content
 
