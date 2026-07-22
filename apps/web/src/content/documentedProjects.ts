@@ -89,7 +89,7 @@ export const documentedProjectGroups: DocumentedProjectGroup[] = [
   {
     period: "2017 / 2018",
     entries: [
-      { title: "Villa — Mr. Hammed Mohammed Saeed", location: "ME 10, Plot C134, Muhammad Bin Zayed, Abu Dhabi", details: ["Contractor: Showeihat Gen. Contracting LLC", "Consultant: AL Masoudi Consultant Engineers"] },
+      { title: "Commercial Building — Mr. Hammed Mohammed Saeed", location: "ME 10, Plot C134, Muhammad Bin Zayed, Abu Dhabi", details: ["Contractor: Showeihat Gen. Contracting LLC", "Consultant: AL Masoudi Consultant Engineers"] },
       { title: "Villa — Sultan Ali Ibrahim Al Mansouri", location: "Sector EB10A, Plot 59, Abu Dhabi", details: ["Contractor: Adnan Saffarini", "Consultant: Euro Asia Contracting & Gen. Maintenance"] },
       { title: "Private Villa — Mr. Omer Muhammad Abdullah Ahmad Al Mazroui", location: "Sila, Abu Dhabi", details: ["Contractor: Desert Palace Gen. Contracting & Maint. LLC", "Consultant: Kunooz Engineering and Consultant"] },
     ],

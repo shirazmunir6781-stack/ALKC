@@ -2,8 +2,8 @@ import { getServices } from "@/lib/data/repositories/services";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServiceCard } from "@/components/ui/ServiceCard";
 
-export function ServicesPreview() {
-  const services = getServices();
+export async function ServicesPreview() {
+  const services = await getServices();
 
   return (
     <section className="relative mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">

@@ -262,7 +262,7 @@ export function MobileMenu({ items }: { items: NavItem[] }) {
                     Quick Contact
                   </div>
                   <a
-                    href="https://wa.me/971504434538"
+                    href="https://wa.me/971569345911"
                     className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-[var(--radius-ui)] bg-[var(--color-primary)] px-4 text-xs font-semibold tracking-[0.18em] uppercase text-[var(--color-bg)]"
                   >
                     WhatsApp Us

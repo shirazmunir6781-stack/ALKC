@@ -16,9 +16,9 @@ export const metadata = buildPageMetadata({
   pathname: "/contact",
 });
 
-export default function ContactPage() {
+export default async function ContactPage() {
   const site = getSite();
-  const services = getServices();
+  const services = await getServices();
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", pathname: "/" },
     { name: "Contact", pathname: "/contact" },

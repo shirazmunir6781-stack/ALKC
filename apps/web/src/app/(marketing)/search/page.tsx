@@ -31,8 +31,8 @@ export default async function SearchPage(props: {
 }) {
   const searchParams = await props.searchParams;
   const query = (searchParams.q ?? "").trim().toLowerCase();
-  const services = getServices();
-  const projects = getProjects();
+  const services = await getServices();
+  const projects = await getProjects();
 
   const allResults = [
     ...pageResults.map((page) => ({

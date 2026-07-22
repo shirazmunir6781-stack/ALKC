@@ -4,7 +4,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ProjectShowcaseGallery } from "@/components/sections/ProjectShowcaseGallery";
 import { documentedProjectGroups } from "@/content/documentedProjects";
-import { getProjects } from "@/lib/data/repositories/projects";
+import { getFeaturedProjects } from "@/lib/data/repositories/projects";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbSchema, buildProjectImageObjectSchemas } from "@/lib/seo/schema";
 
@@ -15,8 +15,8 @@ export const metadata = buildPageMetadata({
   pathname: "/projects",
 });
 
-export default function ProjectsPage() {
-  const prominentProjects = getProjects();
+export default async function ProjectsPage() {
+  const prominentProjects = await getFeaturedProjects();
   const embassyProject = prominentProjects[0];
   const documentedProjectCount = documentedProjectGroups.reduce((total, group) => total + group.entries.length, 0);
   const documentedRows = documentedProjectGroups.flatMap((group) =>
@@ -89,7 +89,7 @@ export default function ProjectsPage() {
             <div className="relative overflow-hidden rounded-[28px] border border-[rgba(191,160,106,0.24)] bg-[rgba(27,58,45,0.08)]">
               <div className="relative h-[320px] sm:h-[390px] lg:h-[500px]">
                 <Image
-                  src={prominentProjects[0]?.coverImage ?? "/images/projects/solid-wood-entrance-door/cover.webp"}
+                  src={prominentProjects[0]?.coverImage ?? "/images/projects/uae-embassy/cover.png"}
                   alt={`${prominentProjects[0]?.title ?? "UAE Embassy — Washington DC, USA"} — Al Khazna Carpentry, Abu Dhabi UAE`}
                   fill
                   priority

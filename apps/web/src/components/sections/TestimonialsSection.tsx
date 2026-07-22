@@ -2,8 +2,8 @@ import { getTestimonials } from "@/lib/data/repositories/testimonials";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TestimonialSlider } from "@/components/ui/TestimonialSlider";
 
-export function TestimonialsSection() {
-  const testimonials = getTestimonials();
+export async function TestimonialsSection() {
+  const testimonials = await getTestimonials();
 
   return (
     <section className="relative overflow-hidden">

@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Project } from "@/content/projects";
 
 export function ProjectCard({ project }: { project: Project }) {
-  const galleryImages = [project.coverImage, ...project.images].slice(0, 3);
+  const supportingImages = project.images.filter((image) => image !== project.coverImage).slice(0, 2);
 
   return (
     <Link
@@ -17,20 +17,26 @@ export function ProjectCard({ project }: { project: Project }) {
       </div>
 
       <div className="grid grid-cols-2 gap-2">
-        {galleryImages.map((image, imageIndex) => (
+        <div className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-[22px] bg-[color-mix(in_srgb,var(--color-primary)_8%,white)]">
+          <Image
+            src={project.coverImage}
+            alt={`${project.title} — Al Khazna Carpentry, Abu Dhabi UAE, featured view`}
+            fill
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            sizes="(max-width: 640px) 88vw, (max-width: 1024px) 40vw, 20vw"
+          />
+        </div>
+        {supportingImages.map((image, imageIndex) => (
           <div
-            key={`${project.id}-${imageIndex}`}
-            className={[
-              "relative overflow-hidden rounded-[22px] bg-[color-mix(in_srgb,var(--color-primary)_8%,white)]",
-              imageIndex === 0 ? "col-span-2 aspect-[16/10]" : "aspect-[4/3]",
-            ].join(" ")}
+            key={`${project.id}-support-${imageIndex}`}
+            className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-[color-mix(in_srgb,var(--color-primary)_8%,white)]"
           >
             <Image
               src={image}
-              alt={`${project.title} — Al Khazna Carpentry, Abu Dhabi UAE, view ${imageIndex + 1}`}
+              alt={`${project.title} — Al Khazna Carpentry, Abu Dhabi UAE, view ${imageIndex + 2}`}
               fill
               className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-              sizes="(max-width: 640px) 88vw, (max-width: 1024px) 40vw, 20vw"
+              sizes="(max-width: 640px) 44vw, (max-width: 1024px) 20vw, 10vw"
             />
           </div>
         ))}

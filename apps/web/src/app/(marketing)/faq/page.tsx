@@ -30,7 +30,7 @@ const faqItems: FaqItem[] = [
   {
     question: "How do I get a carpentry quote in the UAE?",
     answer:
-      "The easiest way is to WhatsApp us directly on +971-504434538 with a description or photo of your project. You can also fill out the quote request form on our Contact page and we will respond within 24 hours.",
+      "The easiest way is to WhatsApp us directly on +971-56-934-5911 with a description or photo of your project. You can also fill out the quote request form on our Contact page and we will respond within 24 hours.",
   },
   {
     question: "Does Al Khazna Carpentry work on government and commercial projects?",
@@ -60,7 +60,7 @@ const faqItems: FaqItem[] = [
   {
     question: "How much does custom carpentry cost in the UAE?",
     answer:
-      "Every project is different — cost depends on the type of wood, finish, dimensions, and complexity. We provide free, no-obligation quotes for all projects. WhatsApp us on +971-504434538 or use our contact form to get started.",
+      "Every project is different — cost depends on the type of wood, finish, dimensions, and complexity. We provide free, no-obligation quotes for all projects. WhatsApp us on +971-56-934-5911 or use our contact form to get started.",
   },
 ];
 

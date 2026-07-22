@@ -39,7 +39,7 @@ export function buildLocalBusinessSchema() {
     description:
       "Custom carpentry and woodwork workshop in Musaffah, Abu Dhabi, UAE. Serving clients across all emirates with wooden doors, pergolas, kitchen cabinets, wardrobes, TV walls, majlis woodwork, wall cladding, office furniture, and conference tables.",
     url: siteUrl,
-    telephone: "+971504434538",
+    telephone: "+971569345911",
     email: site.contact.email,
     priceRange: "$$",
     numberOfEmployees: 18,
@@ -84,7 +84,7 @@ export function buildOrganizationSchema() {
     foundingDate: "1990",
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+971-504434538",
+      telephone: "+971-56-934-5911",
       contactType: "customer service",
       availableLanguage: ["English", "Arabic"],
     },

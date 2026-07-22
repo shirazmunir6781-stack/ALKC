@@ -15,9 +15,9 @@ export const metadata = buildPageMetadata({
   pathname: "/gallery",
 });
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
   const categories = getGalleryCategories();
-  const images = getGalleryImages();
+  const images = await getGalleryImages();
   const heroImage = images[0];
   const supportingImage = images[1];
   const breadcrumbSchema = buildBreadcrumbSchema([

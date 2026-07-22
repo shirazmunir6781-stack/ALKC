@@ -72,8 +72,8 @@ const serviceDetails = {
   },
 } as const;
 
-export default function ServicesPage() {
-  const services = getServices();
+export default async function ServicesPage() {
+  const services = await getServices();
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", pathname: "/" },
     { name: "Services", pathname: "/services" },

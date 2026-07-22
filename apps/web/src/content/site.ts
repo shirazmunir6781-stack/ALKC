@@ -20,6 +20,7 @@ export type SiteConfig = {
     email: string;
     instagramHandle: string;
     instagramUrl: string;
+    whatsappDisplay: string;
     whatsappUrl: string;
     mapsUrl: string;
     hours: string;
@@ -48,7 +49,8 @@ export const site: SiteConfig = {
     email: "alkc.uae@gmail.com",
     instagramHandle: "@alkc.ae",
     instagramUrl: "https://instagram.com/alkc.ae",
-    whatsappUrl: "https://wa.me/971504434538",
+    whatsappDisplay: "+971 56 934 5911",
+    whatsappUrl: "https://wa.me/971569345911",
     mapsUrl: "https://maps.app.goo.gl/oeoMwxs6VaLG2SS1A",
     hours: "6:30–12:30 & 3:00–7:00 PM",
   },

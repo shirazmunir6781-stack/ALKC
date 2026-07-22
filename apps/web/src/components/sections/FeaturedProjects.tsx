@@ -2,8 +2,8 @@ import { ProjectCard } from "@/components/ui/ProjectCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getFeaturedProjects } from "@/lib/data/repositories/projects";
 
-export function FeaturedProjects() {
-  const projects = getFeaturedProjects().slice(0, 2);
+export async function FeaturedProjects() {
+  const projects = (await getFeaturedProjects()).slice(0, 2);
 
   return (
     <section className="relative -my-px overflow-hidden bg-[var(--color-bg)]">
@@ -13,8 +13,8 @@ export function FeaturedProjects() {
             <div className="space-y-6 lg:sticky lg:top-24">
               <SectionHeading
                 eyebrow="Projects"
-                title="Selected work from homes, majlis, and commercial spaces"
-                description="A small selection of ALKC projects across Abu Dhabi, from entrance doors and pergolas to TV walls and signature meeting tables, presented in the same calm, premium language as the rest of the site."
+                title="Selected work from embassy and villa commissions"
+                description="Featured ALKC commissions spanning international government furniture for the UAE Embassy in Washington DC and full villa joinery and fit-out in Abu Dhabi."
               />
 
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
@@ -23,8 +23,8 @@ export function FeaturedProjects() {
                     Project Mix
                   </div>
                   <p className="pt-3 text-sm leading-7 text-[color-mix(in_srgb,var(--color-text)_80%,transparent)]">
-                    Current featured work includes entrance doors, pergolas, TV wall joinery, and signature meeting
-                    tables for homes, majlis settings, and commercial interiors in Abu Dhabi.
+                    Current featured work includes the UAE Embassy commission in Washington DC and Villa Qais Musa
+                    Sultan Al Junaibi in Abu Dhabi.
                   </p>
                 </div>
 

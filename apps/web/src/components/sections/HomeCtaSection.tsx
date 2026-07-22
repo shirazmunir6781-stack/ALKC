@@ -27,7 +27,7 @@ export function HomeCtaSection() {
 
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
-              href="https://wa.me/971504434538"
+              href="https://wa.me/971569345911"
               className="inline-flex min-w-[220px] items-center justify-center rounded-[var(--radius-ui)] bg-[#BFA06A] px-6 py-4 text-xs font-semibold tracking-[0.18em] uppercase text-[#1B3A2D] transition-colors hover:bg-[#ccb27f]"
             >
               WhatsApp Us Now
