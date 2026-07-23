@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import {
   cmsSessionCookieOptions,
   createCmsSessionToken,
+  getCmsPassword,
   isCmsPasswordConfigured,
   passwordsMatch,
 } from "@/lib/cms-auth";
@@ -10,14 +11,21 @@ import {
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  if (!isCmsPasswordConfigured()) {
-    return NextResponse.json({ error: "CMS password is not configured." }, { status: 503 });
+  const expected = getCmsPassword();
+
+  if (!isCmsPasswordConfigured() || !expected) {
+    return NextResponse.json(
+      {
+        error:
+          "CMS password is not configured. Add CMS_PASSWORD on the Railway service Variables, then Redeploy.",
+      },
+      { status: 503 },
+    );
   }
 
   try {
     const body = (await request.json()) as { password?: string };
     const password = String(body.password ?? "");
-    const expected = process.env.CMS_PASSWORD!.trim();
 
     if (!passwordsMatch(password, expected)) {
       return NextResponse.json({ error: "Incorrect password." }, { status: 401 });

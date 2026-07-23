@@ -1,10 +1,29 @@
 export const CMS_SESSION_COOKIE = "alkc_cms_session";
 export const CMS_SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
+/** Runtime env read — avoids Next.js build-time inlining of missing secrets. */
+function readEnv(name: string) {
+  const value = process.env[name];
+  if (typeof value !== "string") return "";
+  const trimmed = value.trim();
+  // Railway/UI sometimes stores values wrapped in quotes
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
+export function getCmsPassword() {
+  return readEnv("CMS_PASSWORD");
+}
+
 function getSessionSecret() {
-  const password = process.env.CMS_PASSWORD?.trim();
+  const password = getCmsPassword();
   if (!password) return null;
-  return process.env.CMS_SESSION_SECRET?.trim() || `alkc-cms:${password}`;
+  return readEnv("CMS_SESSION_SECRET") || `alkc-cms:${password}`;
 }
 
 function toBase64Url(bytes: ArrayBuffer | Uint8Array) {
@@ -34,7 +53,7 @@ async function hmacSign(payload: string, secret: string) {
 }
 
 export function isCmsPasswordConfigured() {
-  return Boolean(process.env.CMS_PASSWORD?.trim());
+  return Boolean(getCmsPassword());
 }
 
 export function passwordsMatch(provided: string, expected: string) {
