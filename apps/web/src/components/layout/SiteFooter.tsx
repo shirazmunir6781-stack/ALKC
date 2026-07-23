@@ -156,15 +156,15 @@ export function SiteFooter() {
               <Link href="/gallery" className="text-[var(--color-primary)] transition-colors hover:text-[var(--color-accent)]">
                 Gallery
               </Link>
+              <Link href="/faq" className="text-[var(--color-primary)] transition-colors hover:text-[var(--color-accent)]">
+                FAQ
+              </Link>
               <Link href="/contact" className="text-[var(--color-primary)] transition-colors hover:text-[var(--color-accent)]">
                 Contact
               </Link>
             </nav>
 
             <div className="pt-4 text-xs text-[color-mix(in_srgb,var(--color-text)_70%,transparent)]">
-              <Link href="/faq" className="mr-4 transition-colors hover:text-[var(--color-primary)]">
-                FAQ
-              </Link>
               © {currentYear} {site.name}. All rights reserved.
             </div>
           </div>

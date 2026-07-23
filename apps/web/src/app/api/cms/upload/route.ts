@@ -4,6 +4,10 @@ import { writeClient } from "@/lib/sanity/cms";
 
 export const runtime = "nodejs";
 
+function makeKey() {
+  return `img${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+}
+
 export async function POST(request: Request) {
   if (!(await isCmsAuthenticated(request))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -18,6 +22,7 @@ export async function POST(request: Request) {
     const file = formData.get("file");
     const documentId = String(formData.get("documentId") ?? "");
     const field = String(formData.get("field") ?? "mainImage");
+    const mode = String(formData.get("mode") ?? "replace");
 
     if (!(file instanceof File)) {
       return NextResponse.json({ error: "Missing file" }, { status: 400 });
@@ -33,19 +38,40 @@ export async function POST(request: Request) {
     });
 
     const imageValue = {
-      _type: "image",
+      _type: "image" as const,
+      _key: makeKey(),
       asset: {
-        _type: "reference",
+        _type: "reference" as const,
         _ref: asset._id,
       },
     };
 
-    await writeClient.patch(documentId).set({ [field]: imageValue }).commit();
+    if (mode === "append") {
+      await writeClient
+        .patch(documentId)
+        .setIfMissing({ [field]: [] })
+        .append(field, [imageValue])
+        .commit();
+    } else {
+      await writeClient
+        .patch(documentId)
+        .set({
+          [field]: {
+            _type: "image",
+            asset: {
+              _type: "reference",
+              _ref: asset._id,
+            },
+          },
+        })
+        .commit();
+    }
 
     return NextResponse.json({
       ok: true,
       assetId: asset._id,
       url: asset.url,
+      key: imageValue._key,
     });
   } catch (error) {
     return NextResponse.json(

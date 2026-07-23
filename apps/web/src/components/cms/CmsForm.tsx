@@ -8,18 +8,27 @@ type Field =
   | { name: string; label: string; type: "checkbox"; hint?: string }
   | { name: string; label: string; type: "select"; options: string[]; hint?: string };
 
+type ExistingGalleryImage = {
+  key: string;
+  url: string;
+};
+
 export function CmsForm(props: {
   type: "service" | "project" | "testimonial" | "galleryImage";
   id?: string;
   initial: Record<string, unknown>;
   fields: Field[];
   imageField?: string;
+  galleryField?: string;
+  existingGallery?: ExistingGalleryImage[];
   redirectTo: string;
 }) {
   const router = useRouter();
   const [values, setValues] = useState<Record<string, unknown>>(props.initial);
   const [pendingFile, setPendingFile] = useState<File | null>(null);
+  const [pendingGalleryFiles, setPendingGalleryFiles] = useState<File[]>([]);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [galleryPreviewUrls, setGalleryPreviewUrls] = useState<string[]>([]);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -38,11 +47,17 @@ export function CmsForm(props: {
     setValues((current) => ({ ...current, [name]: value }));
   }
 
-  async function uploadImage(documentId: string, file: File) {
+  async function uploadImage(
+    documentId: string,
+    file: File,
+    field: string,
+    mode: "replace" | "append" = "replace",
+  ) {
     const body = new FormData();
     body.set("file", file);
     body.set("documentId", documentId);
-    body.set("field", props.imageField ?? "mainImage");
+    body.set("field", field);
+    body.set("mode", mode);
     const response = await fetch("/api/cms/upload", { method: "POST", body });
     const data = (await response.json()) as { ok?: boolean; error?: string };
     if (!response.ok) {
@@ -78,13 +93,23 @@ export function CmsForm(props: {
           return;
         }
 
-        if (pendingFile) {
+        const hasUploads = Boolean(pendingFile) || pendingGalleryFiles.length > 0;
+        if (hasUploads) {
           setUploading(true);
           try {
-            await uploadImage(documentId, pendingFile);
+            if (pendingFile && props.imageField) {
+              await uploadImage(documentId, pendingFile, props.imageField, "replace");
+            }
+            if (props.galleryField && pendingGalleryFiles.length > 0) {
+              for (const file of pendingGalleryFiles) {
+                await uploadImage(documentId, file, props.galleryField, "append");
+              }
+            }
             setPendingFile(null);
             setPreviewUrl(null);
-            setMessage(props.id ? "Saved and image uploaded." : "Created with image.");
+            setPendingGalleryFiles([]);
+            setGalleryPreviewUrls([]);
+            setMessage(props.id ? "Saved and images uploaded." : "Created with images.");
           } finally {
             setUploading(false);
           }
@@ -102,11 +127,11 @@ export function CmsForm(props: {
     });
   }
 
-  async function onUploadExisting(file: File) {
-    if (!props.id) {
+  async function onUploadCover(file: File) {
+    if (!props.id || !props.imageField) {
       setPendingFile(file);
       setPreviewUrl(URL.createObjectURL(file));
-      setMessage(`Image ready: ${file.name}`);
+      setMessage(`Cover image ready: ${file.name}`);
       setError(null);
       return;
     }
@@ -115,8 +140,36 @@ export function CmsForm(props: {
     setError(null);
     setMessage(null);
     try {
-      await uploadImage(props.id, file);
-      setMessage("Image uploaded.");
+      await uploadImage(props.id, file, props.imageField, "replace");
+      setMessage("Cover image uploaded.");
+      router.refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Upload failed");
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  async function onUploadGallery(files: FileList | File[]) {
+    const list = Array.from(files);
+    if (list.length === 0) return;
+
+    if (!props.id || !props.galleryField) {
+      setPendingGalleryFiles((current) => [...current, ...list]);
+      setGalleryPreviewUrls((current) => [...current, ...list.map((file) => URL.createObjectURL(file))]);
+      setMessage(`${list.length} gallery image${list.length > 1 ? "s" : ""} ready to upload on Save.`);
+      setError(null);
+      return;
+    }
+
+    setUploading(true);
+    setError(null);
+    setMessage(null);
+    try {
+      for (const file of list) {
+        await uploadImage(props.id, file, props.galleryField, "append");
+      }
+      setMessage(`Uploaded ${list.length} gallery image${list.length > 1 ? "s" : ""}.`);
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed");
@@ -218,25 +271,25 @@ export function CmsForm(props: {
       {props.imageField ? (
         <div className="rounded-[20px] border border-dashed border-[rgba(191,160,106,0.45)] bg-[rgba(191,160,106,0.06)] p-5">
           <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-accent)]">
-            Image
+            Cover image
           </div>
           <p className="pt-2 text-sm leading-6 text-[rgba(26,26,26,0.68)]">
             {props.id
-              ? "Upload replaces the current image immediately."
-              : "Select an image now, then click Save to create the item with the photo."}
+              ? "Upload replaces the current cover image immediately."
+              : "Select a cover image now, then click Save to create the item with the photo."}
           </p>
 
           {previewUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={previewUrl}
-              alt="Selected upload preview"
+              alt="Selected cover preview"
               className="mt-4 h-40 w-full rounded-[16px] object-cover"
             />
           ) : null}
 
           <label className="mt-4 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[var(--radius-ui)] border border-[rgba(191,160,106,0.45)] bg-white px-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--color-primary)] transition-colors hover:bg-[rgba(191,160,106,0.1)]">
-            {pendingFile ? "Change image" : "Choose image"}
+            {pendingFile ? "Change cover" : "Choose cover image"}
             <input
               type="file"
               accept="image/*"
@@ -244,12 +297,68 @@ export function CmsForm(props: {
               disabled={uploading || pending}
               onChange={(event) => {
                 const file = event.target.files?.[0];
-                if (file) void onUploadExisting(file);
+                if (file) void onUploadCover(file);
               }}
             />
           </label>
           {pendingFile ? (
             <div className="pt-3 text-xs text-[rgba(26,26,26,0.65)]">Selected: {pendingFile.name}</div>
+          ) : null}
+        </div>
+      ) : null}
+
+      {props.galleryField ? (
+        <div className="rounded-[20px] border border-dashed border-[rgba(191,160,106,0.45)] bg-[rgba(191,160,106,0.06)] p-5">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-accent)]">
+            Project gallery
+          </div>
+          <p className="pt-2 text-sm leading-6 text-[rgba(26,26,26,0.68)]">
+            A project can include multiple photos. Select several images at once — they are added to the gallery
+            {props.id ? " immediately." : " when you click Save."}
+          </p>
+
+          {(props.existingGallery?.length || galleryPreviewUrls.length) ? (
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {props.existingGallery?.map((image) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={image.key}
+                  src={image.url}
+                  alt="Existing gallery image"
+                  className="h-28 w-full rounded-[14px] object-cover"
+                />
+              ))}
+              {galleryPreviewUrls.map((url) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={url}
+                  src={url}
+                  alt="Pending gallery preview"
+                  className="h-28 w-full rounded-[14px] object-cover ring-2 ring-[rgba(191,160,106,0.45)]"
+                />
+              ))}
+            </div>
+          ) : null}
+
+          <label className="mt-4 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[var(--radius-ui)] border border-[rgba(191,160,106,0.45)] bg-white px-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--color-primary)] transition-colors hover:bg-[rgba(191,160,106,0.1)]">
+            Add gallery images
+            <input
+              type="file"
+              accept="image/*"
+              multiple
+              className="hidden"
+              disabled={uploading || pending}
+              onChange={(event) => {
+                const files = event.target.files;
+                if (files?.length) void onUploadGallery(files);
+                event.target.value = "";
+              }}
+            />
+          </label>
+          {pendingGalleryFiles.length > 0 ? (
+            <div className="pt-3 text-xs text-[rgba(26,26,26,0.65)]">
+              Pending: {pendingGalleryFiles.length} image{pendingGalleryFiles.length > 1 ? "s" : ""}
+            </div>
           ) : null}
         </div>
       ) : null}

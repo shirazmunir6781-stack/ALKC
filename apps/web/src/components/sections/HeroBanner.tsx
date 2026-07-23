@@ -100,7 +100,7 @@ export function HeroBanner(props: {
             aria-hidden={index !== activeIndex}
             className={[
               "absolute inset-0 z-0 bg-center bg-cover bg-no-repeat will-change-transform will-change-opacity",
-              index === activeIndex ? "scale-100 opacity-[0.74] sm:opacity-[0.8]" : "scale-[1.01] opacity-0",
+              index === activeIndex ? "scale-100 opacity-[0.86] sm:opacity-[0.9]" : "scale-[1.01] opacity-0",
             ].join(" ")}
             style={
               prefersReducedMotion
@@ -113,8 +113,8 @@ export function HeroBanner(props: {
             }
           />
         ))}
-        <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(0,0,0,0.18),rgba(0,0,0,0.38))] sm:bg-[linear-gradient(180deg,rgba(0,0,0,0.22),rgba(0,0,0,0.42))]" />
-        <div className="absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(0,0,0,0.24),rgba(0,0,0,0.08),rgba(0,0,0,0.14))] sm:bg-[linear-gradient(90deg,rgba(0,0,0,0.3),rgba(0,0,0,0.1),rgba(0,0,0,0.16))]" />
+        <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(0,0,0,0.12),rgba(0,0,0,0.28))] sm:bg-[linear-gradient(180deg,rgba(0,0,0,0.14),rgba(0,0,0,0.3))]" />
+        <div className="absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(0,0,0,0.16),rgba(0,0,0,0.05),rgba(0,0,0,0.1))] sm:bg-[linear-gradient(90deg,rgba(0,0,0,0.2),rgba(0,0,0,0.06),rgba(0,0,0,0.12))]" />
       </div>
 
       <div className="relative z-20 min-h-[580px] px-4 py-16 sm:min-h-[660px] sm:px-6 sm:py-20 lg:py-24">

@@ -33,7 +33,11 @@ export const SERVICE_BY_ID_QUERY = `*[_type == "service" && _id == $id][0]{
 
 export const PROJECT_BY_ID_QUERY = `*[_type == "project" && _id == $id][0]{
   _id, title, featured, prestigious, client, projectType, location, year,
-  contractor, consultant, scope, summary, order, mainImage
+  contractor, consultant, scope, summary, order, mainImage,
+  gallery[]{
+    _key,
+    "url": asset->url
+  }
 }`;
 
 export const TESTIMONIAL_BY_ID_QUERY = `*[_type == "testimonial" && _id == $id][0]{

@@ -63,7 +63,7 @@ export function ProjectCard({ project }: { project: Project }) {
           {project.summary}
         </div>
 
-        <div className="mt-5 flex items-center justify-between gap-3 border-t border-[color-mix(in_srgb,var(--color-accent)_22%,transparent)] pt-4">
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-[color-mix(in_srgb,var(--color-accent)_22%,transparent)] pt-4">
           <div className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[color-mix(in_srgb,var(--color-primary)_72%,transparent)]">
             Project Gallery
           </div>

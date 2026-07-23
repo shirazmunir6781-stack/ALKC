@@ -5,10 +5,38 @@ import { useRouter, useSearchParams } from "next/navigation";
 
 import { AlkcLogoMark } from "@/components/brand/AlkcLogoMark";
 
+function EyeIcon(props: { open: boolean }) {
+  if (props.open) {
+    return (
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+        <path
+          d="M3 12s3.5-6.5 9-6.5S21 12 21 12s-3.5 6.5-9 6.5S3 12 3 12Z"
+          stroke="currentColor"
+          strokeWidth="1.7"
+        />
+        <circle cx="12" cy="12" r="2.6" stroke="currentColor" strokeWidth="1.7" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+      <path
+        d="M3 12s3.5-6.5 9-6.5S21 12 21 12s-3.5 6.5-9 6.5S3 12 3 12Z"
+        stroke="currentColor"
+        strokeWidth="1.7"
+      />
+      <circle cx="12" cy="12" r="2.6" stroke="currentColor" strokeWidth="1.7" />
+      <path d="M4 20 20 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export default function CmsLoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
@@ -76,15 +104,25 @@ export default function CmsLoginForm() {
             <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-primary)]">
               Password
             </span>
-            <input
-              type="password"
-              name="password"
-              autoComplete="current-password"
-              required
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              className="mt-2 w-full rounded-[var(--radius-ui)] border border-[rgba(191,160,106,0.35)] bg-white px-4 py-3 text-sm outline-none ring-[var(--color-accent)] focus:ring-2"
-            />
+            <div className="relative mt-2">
+              <input
+                type={showPassword ? "text" : "password"}
+                name="password"
+                autoComplete="current-password"
+                required
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                className="w-full rounded-[var(--radius-ui)] border border-[rgba(191,160,106,0.35)] bg-white px-4 py-3 pr-12 text-sm outline-none ring-[var(--color-accent)] focus:ring-2"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((current) => !current)}
+                className="absolute inset-y-0 right-0 flex items-center px-3 text-[var(--color-primary)] transition-opacity hover:opacity-80"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                <EyeIcon open={showPassword} />
+              </button>
+            </div>
           </label>
 
           {error ? <p className="text-sm text-[rgb(140,40,30)]">{error}</p> : null}

@@ -15,7 +15,7 @@ export function HomeCtaSection() {
 
       <div className="absolute inset-0 bg-[#1B3A2D]/70" />
 
-      <div className="relative mx-auto flex min-h-[460px] w-full max-w-6xl items-center justify-center px-4 py-24 text-center sm:px-6 sm:py-28 lg:py-32">
+      <div className="relative mx-auto flex min-h-[380px] w-full max-w-6xl items-center justify-center px-4 py-16 text-center sm:px-6 sm:py-20">
         <div className="max-w-3xl">
           <h2 className="font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
             Your vision. Our craft. Built to outlast us.
@@ -25,7 +25,7 @@ export function HomeCtaSection() {
             Tell us about your project and we&apos;ll get back to you within 24 hours.
           </p>
 
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
               href="https://wa.me/971569345911"
               className="inline-flex min-w-[220px] items-center justify-center rounded-[var(--radius-ui)] bg-[#BFA06A] px-6 py-4 text-xs font-semibold tracking-[0.18em] uppercase text-[#1B3A2D] transition-colors hover:bg-[#ccb27f]"

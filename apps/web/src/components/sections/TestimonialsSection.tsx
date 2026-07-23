@@ -6,11 +6,10 @@ export async function TestimonialsSection() {
   const testimonials = await getTestimonials();
 
   return (
-    <section className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-x-0 top-16 h-56 bg-[radial-gradient(circle_at_center,rgba(196,160,90,0.12),transparent_68%)]" />
-      <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-        <div className="rounded-[32px] border border-[color-mix(in_srgb,var(--color-accent)_26%,white)] bg-[linear-gradient(180deg,color-mix(in_srgb,white_94%,var(--color-bg)),color-mix(in_srgb,var(--color-bg)_96%,white))] p-5 shadow-[0_34px_100px_-60px_rgba(27,58,45,0.4)] sm:p-8 lg:p-10">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)]">
+    <section className="relative overflow-hidden bg-[var(--color-bg)]">
+      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+        <div className="rounded-[32px] border border-[color-mix(in_srgb,var(--color-accent)_26%,transparent)] bg-[color-mix(in_srgb,var(--color-bg)_96%,white)] p-5 sm:p-7 lg:p-8">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)]">
             <div className="space-y-6">
               <SectionHeading
                 eyebrow="Testimonials"

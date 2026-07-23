@@ -7,9 +7,9 @@ export async function FeaturedProjects() {
 
   return (
     <section className="relative -my-px overflow-hidden bg-[var(--color-bg)]">
-      <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-        <div className="rounded-[32px] bg-[linear-gradient(180deg,color-mix(in_srgb,white_92%,var(--color-bg)),color-mix(in_srgb,var(--color-bg)_97%,white))] p-5 shadow-[0_34px_100px_-62px_rgba(27,58,45,0.42)] sm:p-8 lg:p-10">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+        <div className="rounded-[32px] bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-bg)_94%,white),var(--color-bg))] p-5 sm:p-7 lg:p-8">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
             <div className="space-y-6 lg:sticky lg:top-24">
               <SectionHeading
                 eyebrow="Projects"
@@ -17,33 +17,18 @@ export async function FeaturedProjects() {
                 description="Featured ALKC commissions spanning international government furniture for the UAE Embassy in Washington DC and full villa joinery and fit-out in Abu Dhabi."
               />
 
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-                <div className="rounded-[24px] border border-[color-mix(in_srgb,var(--color-accent)_26%,transparent)] bg-[color-mix(in_srgb,var(--color-bg)_82%,white)] p-5">
-                  <div className="text-xs font-semibold tracking-[0.18em] uppercase text-[var(--color-primary)]">
-                    Project Mix
-                  </div>
-                  <p className="pt-3 text-sm leading-7 text-[color-mix(in_srgb,var(--color-text)_80%,transparent)]">
-                    Current featured work includes the UAE Embassy commission in Washington DC and Villa Qais Musa
-                    Sultan Al Junaibi in Abu Dhabi.
-                  </p>
+              <div className="rounded-[24px] border border-[color-mix(in_srgb,var(--color-accent)_26%,transparent)] bg-[color-mix(in_srgb,var(--color-bg)_82%,white)] p-5">
+                <div className="text-xs font-semibold tracking-[0.18em] uppercase text-[var(--color-primary)]">
+                  Project Mix
                 </div>
-
-                <div className="rounded-[24px] border border-[color-mix(in_srgb,var(--color-accent)_26%,transparent)] bg-[color-mix(in_srgb,var(--color-bg)_82%,white)] p-5">
-                  <div className="text-3xl font-serif font-semibold tracking-tight text-[var(--color-primary)]">
-                    {projects.length}
-                  </div>
-                  <div className="pt-2 text-xs font-semibold tracking-[0.18em] uppercase text-[color-mix(in_srgb,var(--color-primary)_72%,transparent)]">
-                    Featured Builds
-                  </div>
-                  <p className="pt-3 text-sm leading-7 text-[color-mix(in_srgb,var(--color-text)_78%,transparent)]">
-                    These {projects.length} featured cards are pulled from the same shared project data as the main
-                    projects page, so locations, titles, and summaries stay aligned across the site.
-                  </p>
-                </div>
+                <p className="pt-3 text-sm leading-7 text-[color-mix(in_srgb,var(--color-text)_80%,transparent)]">
+                  Current featured work includes the UAE Embassy commission in Washington DC and Villa Qais Musa
+                  Sultan Al Junaibi in Abu Dhabi.
+                </p>
               </div>
             </div>
 
-            <div className="grid gap-6 xl:grid-cols-2 xl:items-start">
+            <div className="grid gap-6 xl:grid-cols-2 xl:items-stretch">
               {projects.map((project) => (
                 <ProjectCard key={project.id} project={project} />
               ))}

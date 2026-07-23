@@ -6,8 +6,8 @@ export async function ServicesPreview() {
   const services = await getServices();
 
   return (
-    <section className="relative mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-      <div className="rounded-[28px] border border-[color-mix(in_srgb,var(--color-accent)_28%,white)] bg-[linear-gradient(180deg,color-mix(in_srgb,white_90%,var(--color-bg)),color-mix(in_srgb,var(--color-bg)_94%,white))] px-5 py-8 shadow-[0_28px_80px_-52px_rgba(27,58,45,0.38)] sm:px-8 sm:py-10 lg:px-10 lg:py-12">
+    <section className="relative mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+      <div className="rounded-[28px] border border-[color-mix(in_srgb,var(--color-accent)_28%,white)] bg-[linear-gradient(180deg,color-mix(in_srgb,white_90%,var(--color-bg)),color-mix(in_srgb,var(--color-bg)_94%,white))] px-5 py-7 sm:px-8 sm:py-8 lg:px-10 lg:py-9">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             eyebrow="Services"
@@ -24,7 +24,7 @@ export async function ServicesPreview() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
           {services.map((service) => (
             <ServiceCard key={service.slug} service={service} />
           ))}
