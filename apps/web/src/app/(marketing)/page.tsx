@@ -18,6 +18,8 @@ export const metadata = buildPageMetadata({
   pathname: "/",
 });
 
+export const revalidate = 60;
+
 export default async function HomePage() {
   const site = getSite();
   const organizationSchema = buildOrganizationSchema();

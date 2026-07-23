@@ -13,6 +13,8 @@ export const metadata = buildPageMetadata({
   pathname: "/faq",
 });
 
+export const revalidate = 60;
+
 type FaqCategory = {
   id: string;
   title: string;

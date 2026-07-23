@@ -27,6 +27,16 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // Keep HTML short-lived so Railway redeploys show up quickly
+        source: "/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, s-maxage=60, stale-while-revalidate=300",
+          },
+        ],
+      },
     ];
   },
 };
