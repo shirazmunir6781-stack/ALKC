@@ -139,11 +139,15 @@ export function mapSanityGalleryImage(doc: SanityGalleryImage): GalleryImage | n
 }
 
 export function mapSanityTestimonial(doc: SanityTestimonial): Testimonial {
+  const location = doc.location?.trim();
+  const context = location || "Abu Dhabi, UAE";
+
   return {
     id: doc._id,
     name: doc.clientName,
-    context: doc.service ?? doc.location ?? "Client Review",
+    context,
     quote: doc.quote,
     rating: 5,
   };
 }
+

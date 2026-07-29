@@ -65,7 +65,7 @@ export default async function CmsPage() {
       title="Website content"
       subtitle="Add, edit, and publish ALKC services, projects, testimonials, and gallery images. Changes appear on the site within about a minute."
     >
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {stats.map((stat) => (
           <a
             key={stat.label}
@@ -80,11 +80,28 @@ export default async function CmsPage() {
             </div>
           </a>
         ))}
+        <Link
+          href="/cms/send-quote"
+          className="rounded-[24px] border border-[rgba(191,160,106,0.24)] bg-[linear-gradient(180deg,rgba(27,58,45,0.92),rgba(27,58,45,1))] p-5 text-[var(--color-bg)] transition-transform hover:-translate-y-0.5"
+        >
+          <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">
+            Quotes
+          </div>
+          <div className="pt-3 font-serif text-3xl font-semibold tracking-tight">Send</div>
+          <div className="pt-2 text-xs leading-5 text-[rgba(244,240,232,0.72)]">
+            Email a quote PDF to a client
+          </div>
+        </Link>
       </div>
 
       <div className="mt-4 rounded-[24px] border border-[rgba(191,160,106,0.22)] bg-[rgba(27,58,45,0.04)] px-5 py-4 text-sm leading-6 text-[rgba(26,26,26,0.72)]">
         Tip: click any row to edit. Use <span className="font-medium text-[var(--color-primary)]">Add new</span> to
-        create content. For gallery and featured projects, upload images on the edit page.
+        create content. For gallery and featured projects, upload images on the edit page. To email a finished quote
+        PDF to a client, open{" "}
+        <Link href="/cms/send-quote" className="font-medium text-[var(--color-primary)] underline-offset-2 hover:underline">
+          Send Quote
+        </Link>
+        .
       </div>
 
       <ContentSection

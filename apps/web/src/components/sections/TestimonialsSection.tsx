@@ -6,32 +6,27 @@ export async function TestimonialsSection() {
   const testimonials = await getTestimonials();
 
   return (
-    <section className="relative overflow-hidden bg-[var(--color-bg)]">
-      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-        <div className="rounded-[32px] border border-[color-mix(in_srgb,var(--color-accent)_26%,transparent)] bg-[color-mix(in_srgb,var(--color-bg)_96%,white)] p-5 sm:p-7 lg:p-8">
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)]">
-            <div className="space-y-6">
-              <SectionHeading
-                eyebrow="Testimonials"
-                title="A more refined client story experience"
-                description="Client feedback is presented as a premium slider with stronger hierarchy, calmer pacing, and a layout that feels distinct from the rest of the homepage."
-              />
-
-              <div className="rounded-[24px] border border-[color-mix(in_srgb,var(--color-accent)_22%,transparent)] bg-[color-mix(in_srgb,var(--color-primary)_5%,white)] p-5">
-                <div className="text-3xl font-serif font-semibold tracking-tight text-[var(--color-primary)]">
-                  {testimonials.length}
-                </div>
-                <div className="pt-2 text-xs font-semibold tracking-[0.18em] uppercase text-[color-mix(in_srgb,var(--color-primary)_72%,transparent)]">
-                  Verified Reviews
-                </div>
-                <p className="pt-3 text-sm leading-7 text-[color-mix(in_srgb,var(--color-text)_78%,transparent)]">
-                  Testimonials rotate in a cleaner spotlight layout that gives each review more breathing room and visual value.
-                </p>
-              </div>
+    <section className="relative mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+      <div className="rounded-[28px] border border-[color-mix(in_srgb,var(--color-accent)_28%,white)] bg-[linear-gradient(180deg,color-mix(in_srgb,white_92%,var(--color-bg)),white)] px-5 py-7 sm:px-8 sm:py-8 lg:px-10 lg:py-9">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading
+            eyebrow="Testimonials"
+            title="What clients say after the install"
+            description="Feedback from villa, majlis, and office projects completed from our Musaffah workshop and installed across Abu Dhabi and the UAE."
+          />
+          <div className="max-w-sm rounded-[calc(var(--radius-ui)+10px)] border border-[color-mix(in_srgb,var(--color-accent)_30%,transparent)] bg-white p-5">
+            <div className="text-xs font-semibold tracking-[0.18em] uppercase text-[var(--color-primary)]">
+              Trusted Carpentry Reviews
             </div>
-
-            <TestimonialSlider testimonials={testimonials} />
+            <div className="pt-3 text-sm leading-7 text-[color-mix(in_srgb,var(--color-text)_80%,transparent)]">
+              Read client feedback on custom carpentry in Abu Dhabi, including villa interiors, majlis woodwork,
+              fitted storage, and premium joinery delivered across the UAE from our Musaffah workshop.
+            </div>
           </div>
+        </div>
+
+        <div className="mt-8">
+          <TestimonialSlider testimonials={testimonials} />
         </div>
       </div>
     </section>

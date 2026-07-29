@@ -62,7 +62,7 @@ export const services: Service[] = [
       "Built-in wardrobes tailored to your layout, storage needs, and style preferences. Fitted precisely to your space by our craftsmen in Musaffah, Abu Dhabi, including wardrobes UAE and built-in wardrobes UAE projects designed around exact room dimensions.",
     seoDescription: "Wardrobes by Al Khazna Carpentry, Musaffah Abu Dhabi",
     heroImage: "/images/services/wardrobes/wardrobe-sp.png",
-    previewImage: "/images/services/home/wardrobe-service.png",
+    previewImage: "/images/services/home/wardrobe1234.png",
     sourceFolder: "wardrobe",
   },
   {

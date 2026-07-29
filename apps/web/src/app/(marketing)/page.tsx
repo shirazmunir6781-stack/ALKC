@@ -29,6 +29,7 @@ export default async function HomePage() {
       src: "/images/hero/alkc-abu-dhabi-custom-carpentry-hero-01.webp",
       alt: "Pergola installation by Al Khazna Carpentry in Abu Dhabi",
       eyebrow: "OUTDOOR LIVING · ABU DHABI",
+      headline: "Pergolas crafted for outdoor living.",
       supportingText:
         "Custom handcrafted pergolas designed for the UAE climate — built for private villas, gardens, and outdoor majlis spaces across Abu Dhabi and the UAE since 1990.",
     },
@@ -36,6 +37,7 @@ export default async function HomePage() {
       src: "/images/hero/alkc-abu-dhabi-custom-carpentry-hero-02.webp",
       alt: "Kitchen cabinets by Al Khazna Carpentry in Abu Dhabi",
       eyebrow: "BESPOKE KITCHEN CABINETRY · UAE",
+      headline: "Kitchen cabinets fitted to perfection.",
       supportingText:
         "Floor-to-ceiling custom kitchen cabinets precision-built in our Musaffah workshop — designed around your exact space, your taste, and your standard of finish.",
     },
@@ -43,6 +45,7 @@ export default async function HomePage() {
       src: "/images/hero/alkc-abu-dhabi-custom-carpentry-hero-04.webp",
       alt: "Wall cladding by Al Khazna Carpentry in Abu Dhabi",
       eyebrow: "INTERIOR WOODWORK · UAE",
+      headline: "Wall cladding that transforms spaces.",
       supportingText:
         "Architectural wooden wall cladding that transforms any interior into a statement space — installed across homes, offices, and commercial properties throughout the UAE.",
     },
@@ -50,6 +53,7 @@ export default async function HomePage() {
       src: "/images/hero/alkc-abu-dhabi-custom-carpentry-hero-05.webp",
       alt: "TV wall and cladding by Al Khazna Carpentry in Abu Dhabi",
       eyebrow: "CUSTOM TV WALLS · ABU DHABI",
+      headline: "TV walls designed around your room.",
       supportingText:
         "Bespoke TV wall units and feature walls that elevate your living space — custom designed with concealed cable management and built to your exact dimensions.",
     },
@@ -62,7 +66,6 @@ export default async function HomePage() {
       <JsonLd data={[organizationSchema, websiteSchema]} />
       <HeroBanner
         locationLabel={site.location.cityCountry}
-        tagline={site.tagline}
         slides={heroSlides}
         stats={site.stats}
       />

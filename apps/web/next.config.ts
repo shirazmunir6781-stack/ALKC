@@ -1,7 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ["10.172.54.133", "192.168.137.1"],
+  // Phone/LAN access in `next dev` — update if your Wi‑Fi IP changes (ipconfig)
+  allowedDevOrigins: [
+    "192.168.251.133",
+    "192.168.1.11",
+    "192.168.1.13",
+    "10.172.54.133",
+    "192.168.137.1",
+  ],
   devIndicators: {
     position: "bottom-left",
   },

@@ -1,112 +1,220 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Testimonial } from "@/content/testimonials";
+
+const AUTO_MS = 6500;
+const SWIPE_THRESHOLD = 48;
+
+function ArrowIcon(props: { direction: "left" | "right" }) {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
+      {props.direction === "left" ? (
+        <>
+          <path d="M14.5 5.5 8 12l6.5 6.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M8.5 12H20" strokeLinecap="round" />
+        </>
+      ) : (
+        <>
+          <path d="M9.5 5.5 16 12l-6.5 6.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M4 12h11.5" strokeLinecap="round" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 export function TestimonialSlider({ testimonials }: { testimonials: Testimonial[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
 
-  const activeTestimonial = testimonials[activeIndex];
+  const pointerIdRef = useRef<number | null>(null);
+  const startXRef = useRef(0);
+  const dragOffsetRef = useRef(0);
+
+  const count = testimonials.length;
+  const active = testimonials[activeIndex];
+
+  const goTo = useCallback(
+    (index: number) => {
+      if (count <= 0) return;
+      setActiveIndex(((index % count) + count) % count);
+    },
+    [count],
+  );
+
+  const goNext = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
+  const goPrev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
 
   useEffect(() => {
-    if (testimonials.length <= 1) {
-      return;
-    }
+    if (count <= 1 || paused || isDragging) return;
+    const timer = window.setTimeout(goNext, AUTO_MS);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, count, paused, isDragging, goNext]);
 
-    const timeout = window.setTimeout(() => {
-      setActiveIndex((current) => (current + 1) % testimonials.length);
-    }, 5000);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        goNext();
+      }
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goPrev();
+      }
+    };
 
-    return () => window.clearTimeout(timeout);
-  }, [activeIndex, testimonials.length]);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [goNext, goPrev]);
 
-  if (!activeTestimonial) {
-    return null;
+  function onPointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    if (count <= 1) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    pointerIdRef.current = event.pointerId;
+    startXRef.current = event.clientX;
+    dragOffsetRef.current = 0;
+    setIsDragging(true);
+    setPaused(true);
+    setDragOffset(0);
+    event.currentTarget.setPointerCapture(event.pointerId);
   }
 
-  const goToSlide = (index: number) => {
-    setActiveIndex(index);
-  };
+  function onPointerMove(event: React.PointerEvent<HTMLDivElement>) {
+    if (pointerIdRef.current !== event.pointerId) return;
+    const delta = event.clientX - startXRef.current;
+    dragOffsetRef.current = delta;
+    setDragOffset(delta);
+  }
 
-  const goToPrevious = () => {
-    setActiveIndex((current) => (current - 1 + testimonials.length) % testimonials.length);
-  };
+  function endDrag(event: React.PointerEvent<HTMLDivElement>) {
+    if (pointerIdRef.current !== event.pointerId) return;
 
-  const goToNext = () => {
-    setActiveIndex((current) => (current + 1) % testimonials.length);
-  };
+    const delta = dragOffsetRef.current;
+    pointerIdRef.current = null;
+    setIsDragging(false);
+    setDragOffset(0);
+
+    try {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    } catch {
+      // ignore
+    }
+
+    if (Math.abs(delta) >= SWIPE_THRESHOLD) {
+      if (delta < 0) goNext();
+      else goPrev();
+    }
+
+    window.setTimeout(() => setPaused(false), 400);
+  }
+
+  if (!active || count === 0) return null;
 
   return (
-    <div className="relative overflow-hidden rounded-[30px] border border-[color-mix(in_srgb,var(--color-accent)_24%,white)] bg-[linear-gradient(145deg,color-mix(in_srgb,white_94%,var(--color-bg)),color-mix(in_srgb,var(--color-bg)_92%,white))] p-6 shadow-[0_30px_90px_-55px_rgba(27,58,45,0.5)] sm:p-8">
-      <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(196,160,90,0.22),transparent_70%)]" />
-      <div className="pointer-events-none absolute -left-12 bottom-0 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(27,58,45,0.12),transparent_70%)]" />
-
-      <div className="relative flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[color-mix(in_srgb,var(--color-primary)_75%,transparent)]">
-            Client Voice
-          </div>
-          <div className="pt-3 text-xs font-semibold tracking-[0.18em] uppercase text-[color-mix(in_srgb,var(--color-text)_62%,transparent)]">
-            {activeTestimonial.context}
-          </div>
-        </div>
-
-        <div className="text-sm tracking-[0.22em] text-[color-mix(in_srgb,var(--color-accent)_88%,black)]">
-          {"★★★★★"}
-        </div>
-      </div>
-
-      <div className="relative pt-8">
-        <div className="font-serif text-6xl leading-none text-[color-mix(in_srgb,var(--color-accent)_72%,transparent)] sm:text-7xl">
-          &ldquo;
-        </div>
-        <blockquote className="-mt-3 max-w-3xl font-serif text-2xl leading-[1.5] tracking-tight text-[var(--color-primary)] sm:text-[2rem]">
-          {activeTestimonial.quote}
-        </blockquote>
-        <div className="pt-8 text-xs font-semibold tracking-[0.18em] uppercase text-[color-mix(in_srgb,var(--color-text)_72%,transparent)]">
-          {activeTestimonial.name}
-        </div>
-      </div>
-
-      <div className="relative mt-8 flex flex-col gap-4 border-t border-[color-mix(in_srgb,var(--color-accent)_18%,transparent)] pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-2">
+    <div
+      className="relative"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => {
+        if (!isDragging) setPaused(false);
+      }}
+    >
+      <div
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Client testimonials"
+        tabIndex={0}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        className="relative touch-pan-y select-none overflow-hidden rounded-[calc(var(--radius-ui)+14px)] border border-[color-mix(in_srgb,var(--color-accent)_32%,white)] bg-white shadow-[0_28px_80px_-52px_rgba(27,58,45,0.38)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+        style={{ cursor: isDragging ? "grabbing" : "grab" }}
+      >
+        <div className="pointer-events-none absolute right-5 top-5 z-10 flex items-center gap-2 sm:right-6 sm:top-6">
           <button
             type="button"
-            onClick={goToPrevious}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--color-accent)_28%,transparent)] bg-[color-mix(in_srgb,var(--color-bg)_84%,white)] text-lg text-[var(--color-primary)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-primary)_8%,white)]"
-            aria-label="Previous testimonial"
+            onClick={goPrev}
+            onPointerDown={(event) => event.stopPropagation()}
+            className="pointer-events-auto inline-flex min-h-10 items-center justify-center gap-2 rounded-[var(--radius-ui)] border border-[rgba(191,160,106,0.42)] bg-[color-mix(in_srgb,var(--color-bg)_82%,white)] px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-primary)] transition-colors hover:bg-[rgba(191,160,106,0.1)]"
+            aria-label="Previous review"
           >
-            ←
+            <ArrowIcon direction="left" />
           </button>
           <button
             type="button"
-            onClick={goToNext}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--color-accent)_28%,transparent)] bg-[color-mix(in_srgb,var(--color-bg)_84%,white)] text-lg text-[var(--color-primary)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-primary)_8%,white)]"
-            aria-label="Next testimonial"
+            onClick={goNext}
+            onPointerDown={(event) => event.stopPropagation()}
+            className="pointer-events-auto inline-flex min-h-10 items-center justify-center gap-2 rounded-[var(--radius-ui)] bg-[var(--color-primary)] px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-accent)] transition-colors hover:bg-[rgba(27,58,45,0.92)]"
+            aria-label="Next review"
           >
-            →
+            <ArrowIcon direction="right" />
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          {testimonials.map((testimonial, index) => (
-            <button
-              key={testimonial.id}
-              type="button"
-              onClick={() => goToSlide(index)}
-              className={`inline-flex h-6 items-center justify-center rounded-full transition-all ${
-                index === activeIndex ? "w-10" : "w-6"
-              }`}
-              aria-label={`Go to testimonial ${index + 1}`}
+        <div
+          className="flex"
+          style={{
+            transform: `translate3d(calc(${-activeIndex * 100}% + ${dragOffset}px), 0, 0)`,
+            transition: isDragging ? "none" : "transform 520ms cubic-bezier(0.22, 1, 0.36, 1)",
+            willChange: "transform",
+          }}
+        >
+          {testimonials.map((item, index) => (
+            <article
+              key={item.id}
+              aria-hidden={index !== activeIndex}
+              className="flex w-full shrink-0 flex-col justify-between gap-8 p-7 sm:p-8 lg:min-h-[320px] lg:p-10"
             >
-              <span
-                className={`block rounded-full transition-all ${
-                  index === activeIndex
-                    ? "h-2.5 w-10 bg-[var(--color-primary)]"
-                    : "h-2.5 w-2.5 bg-[color-mix(in_srgb,var(--color-accent)_34%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-primary)_30%,transparent)]"
-                }`}
-              />
-            </button>
+              <div className="space-y-5 pr-24 sm:pr-28">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="text-xs font-semibold tracking-[0.18em] uppercase text-[var(--color-primary)]">
+                    {item.context}
+                  </div>
+                </div>
+
+                <div
+                  className="text-base tracking-[0.18em] text-[color-mix(in_srgb,var(--color-accent)_88%,black)] sm:text-lg"
+                  aria-label={`${item.rating} out of 5 stars`}
+                >
+                  {"\u2605".repeat(item.rating)}
+                </div>
+
+                <blockquote className="font-serif text-[1.45rem] leading-[1.45] tracking-tight text-[var(--color-primary)] sm:text-[1.75rem] sm:leading-[1.4]">
+                  &ldquo;{item.quote}&rdquo;
+                </blockquote>
+
+                <div className="h-px w-16 bg-[color-mix(in_srgb,var(--color-accent)_60%,transparent)]" />
+              </div>
+
+              <div className="text-[11px] font-semibold tracking-[0.24em] uppercase text-[color-mix(in_srgb,var(--color-primary)_78%,transparent)]">
+                {item.name}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-5 flex justify-center pt-2">
+        <div className="flex items-center gap-1.5" role="tablist" aria-label="Choose review">
+          {testimonials.map((item, index) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={index === activeIndex}
+              onClick={() => goTo(index)}
+              className={[
+                "h-2 rounded-full transition-all duration-300",
+                index === activeIndex
+                  ? "w-8 bg-[var(--color-primary)]"
+                  : "w-2 bg-[color-mix(in_srgb,var(--color-accent)_40%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-primary)_35%,transparent)]",
+              ].join(" ")}
+              aria-label={`Show review ${index + 1}`}
+            />
           ))}
         </div>
       </div>

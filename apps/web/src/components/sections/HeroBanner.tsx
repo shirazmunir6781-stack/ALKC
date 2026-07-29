@@ -2,18 +2,19 @@
 
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { AlkcLogoMark } from "@/components/brand/AlkcLogoMark";
 
 type HeroSlide = {
   src: string;
   alt: string;
   eyebrow: string;
+  headline: string;
   supportingText: string;
 };
 
+const mobileHiddenStatLabels = new Set(["Expert Craftsmen", "Sq.ft Workshop"]);
+
 export function HeroBanner(props: {
   locationLabel: string;
-  tagline: string;
   slides: HeroSlide[];
   stats: { value: string; label: string }[];
 }) {
@@ -84,7 +85,7 @@ export function HeroBanner(props: {
     window.addEventListener("resize", measureTextBlock);
 
     return () => window.removeEventListener("resize", measureTextBlock);
-  }, [safeSlides, props.tagline]);
+  }, [safeSlides]);
 
   return (
     <section
@@ -117,16 +118,16 @@ export function HeroBanner(props: {
         <div className="absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(0,0,0,0.16),rgba(0,0,0,0.05),rgba(0,0,0,0.1))] sm:bg-[linear-gradient(90deg,rgba(0,0,0,0.2),rgba(0,0,0,0.06),rgba(0,0,0,0.12))]" />
       </div>
 
-      <div className="relative z-20 min-h-[580px] px-4 py-16 sm:min-h-[660px] sm:px-6 sm:py-20 lg:py-24">
-        <div className="mx-auto flex min-h-[448px] w-full max-w-6xl flex-col justify-between gap-10">
-          <div className="max-w-3xl space-y-6">
+      <div className="relative z-20 min-h-[520px] px-4 py-12 sm:min-h-[660px] sm:px-6 sm:py-16 lg:py-20">
+        <div className="mx-auto flex min-h-[380px] w-full max-w-6xl flex-col justify-between gap-6 sm:min-h-[448px] sm:gap-8">
+          <div className="max-w-3xl space-y-4 lg:pt-2">
             <div className="inline-flex items-center gap-3 rounded-full border border-white/14 bg-black/10 px-4 py-2 text-[11px] font-semibold tracking-[0.18em] uppercase text-white/86 backdrop-blur-sm sm:text-xs sm:text-white/92">
               {props.locationLabel}
               <span className="h-3 w-px bg-white/35" />
               Custom Carpentry
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-2.5">
               <div className="relative" style={{ minHeight: textBlockMinHeight ? `${textBlockMinHeight}px` : undefined }}>
                 {safeSlides.map((slide, index) => {
                   const isActive = index === activeIndex;
@@ -139,7 +140,7 @@ export function HeroBanner(props: {
                       }}
                       aria-hidden={!isActive}
                       className={[
-                        "space-y-4 will-change-opacity",
+                        "space-y-3 will-change-opacity sm:space-y-4",
                         isActive ? "relative z-10" : "pointer-events-none absolute inset-0 z-0",
                         isActive ? "opacity-100" : "opacity-0",
                       ].join(" ")}
@@ -172,7 +173,7 @@ export function HeroBanner(props: {
                       </div>
                       <h1
                         className={[
-                          "max-w-3xl font-serif text-[clamp(2.5rem,9vw,3.5rem)] font-semibold leading-[1.02] tracking-tight text-white/92 sm:text-5xl sm:text-white lg:text-6xl",
+                          "max-w-3xl font-serif text-[clamp(2.35rem,8.5vw,3.5rem)] font-semibold leading-[1] tracking-tight text-white/92 sm:text-5xl sm:text-white lg:text-6xl",
                           isActive
                             ? prefersReducedMotion
                               ? "translate-y-0 opacity-100 blur-0"
@@ -189,11 +190,11 @@ export function HeroBanner(props: {
                               }
                         }
                       >
-                        {props.tagline}
+                        {slide.headline}
                       </h1>
                       <p
                         className={[
-                          "max-w-2xl text-[15px] leading-7 text-white/78 sm:text-lg sm:text-white/88",
+                          "max-w-2xl text-[15px] leading-7 text-white/78 sm:text-[17px] sm:leading-8 sm:text-white/88",
                           isActive
                             ? prefersReducedMotion
                               ? "translate-y-0 opacity-100 blur-0"
@@ -217,15 +218,15 @@ export function HeroBanner(props: {
                 })}
               </div>
 
-              <p className="mx-auto max-w-3xl text-center text-[13px] leading-6 text-[#D6D1C9] lg:mx-0 lg:text-left">
+              <p className="mx-auto hidden max-w-3xl text-center text-[13px] leading-6 text-[#D6D1C9] sm:block lg:mx-0 lg:-mt-1 lg:text-left">
                 Based in Musaffah, Abu Dhabi — delivering custom woodwork across Abu Dhabi, Dubai, Sharjah, Al Ain,
                 Ajman, Ras Al Khaimah, Fujairah, and all emirates since 1990.
               </p>
             </div>
           </div>
 
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-xl space-y-6">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-xl space-y-4">
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Link
                   href="/contact"
@@ -242,14 +243,14 @@ export function HeroBanner(props: {
               </div>
 
               <div className="relative max-w-md">
-                <div className="pointer-events-none absolute left-1/2 top-1/2 z-0 w-[92%] -translate-x-1/2 -translate-y-1/2 sm:hidden">
-                  <AlkcLogoMark className="h-auto w-full text-[rgba(244,240,232,0.07)]" />
-                </div>
                 <div className="relative grid grid-cols-2 gap-4">
                   {officialStats.map((stat) => (
                     <div
                       key={stat.label}
-                      className="rounded-[calc(var(--radius-ui)+4px)] border border-white/16 bg-black/18 p-4 shadow-[0_22px_60px_-28px_rgba(0,0,0,0.65)] backdrop-blur-sm"
+                      className={[
+                        "rounded-[calc(var(--radius-ui)+4px)] border border-white/16 bg-black/18 p-4 shadow-[0_22px_60px_-28px_rgba(0,0,0,0.65)] backdrop-blur-sm",
+                        mobileHiddenStatLabels.has(stat.label) ? "hidden sm:block" : "",
+                      ].join(" ")}
                     >
                       <div className="font-serif text-2xl font-semibold text-white">{stat.value}</div>
                       <div className="pt-1 text-xs font-semibold tracking-[0.18em] uppercase text-white/78">

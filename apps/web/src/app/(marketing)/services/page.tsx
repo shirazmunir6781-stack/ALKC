@@ -32,7 +32,7 @@ const serviceDetails = {
     eyebrow: "Interior Storage",
     statement: "Cabinetry resolved around layout, use, and finish quality.",
     notes: ["Efficient interior planning", "Refined joins", "Premium finish control"],
-    imagePosition: "bottom",
+    imagePosition: "center 78%",
   },
   wardrobes: {
     eyebrow: "Fitted Joinery",
@@ -44,13 +44,13 @@ const serviceDetails = {
     eyebrow: "Statement Joinery",
     statement: "TV walls that hold technology without letting it dominate the room.",
     notes: ["Integrated storage", "Material contrast", "Clean sightlines"],
-    imagePosition: "center 44%",
+    imagePosition: "center 56%",
   },
   majlis: {
     eyebrow: "Hospitality Craft",
     statement: "Majlis woodwork built for comfort, scale, and presence.",
     notes: ["Room-led composition", "Tailored seating surrounds", "Elevated detailing"],
-    imagePosition: "bottom",
+    imagePosition: "center 80%",
   },
   "wall-cladding": {
     eyebrow: "Surface & Atmosphere",

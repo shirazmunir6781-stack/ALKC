@@ -5,7 +5,6 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { QuoteRequestForm } from "@/components/sections/QuoteRequestForm";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { getSite } from "@/lib/data/repositories/site";
-import { getServices } from "@/lib/data/repositories/services";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbSchema } from "@/lib/seo/schema";
 
@@ -18,7 +17,6 @@ export const metadata = buildPageMetadata({
 
 export default async function ContactPage() {
   const site = getSite();
-  const services = await getServices();
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", pathname: "/" },
     { name: "Contact", pathname: "/contact" },
@@ -27,7 +25,7 @@ export default async function ContactPage() {
   return (
     <div className="bg-[var(--color-bg)] px-5 py-10 sm:px-8 sm:py-12 lg:px-14 lg:py-14">
       <JsonLd data={breadcrumbSchema} />
-      <RevealOnScroll className="mx-auto grid max-w-[1320px] grid-cols-1 gap-7 lg:grid-cols-[minmax(280px,0.38fr)_minmax(0,0.62fr)] lg:gap-8">
+      <RevealOnScroll className="mx-auto grid max-w-[1320px] grid-cols-1 items-start gap-7 lg:grid-cols-[minmax(280px,0.38fr)_minmax(0,0.62fr)] lg:gap-8">
         <div className="flex flex-col gap-5 lg:pr-6">
           <div>
             <div className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[var(--color-accent)]">
@@ -120,7 +118,7 @@ export default async function ContactPage() {
           </div>
         </div>
 
-        <div className="rounded-[30px] border border-[rgba(191,160,106,0.28)] bg-[linear-gradient(180deg,rgba(255,255,255,0.44),rgba(244,240,232,0.72))] px-6 py-6 sm:px-8 sm:py-7">
+        <div className="rounded-[30px] border border-[rgba(191,160,106,0.28)] bg-[linear-gradient(180deg,rgba(255,255,255,0.44),rgba(244,240,232,0.72))] px-6 py-6 sm:px-8 sm:py-7 lg:sticky lg:top-24">
           <div className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[var(--color-accent)]">
             Quote Form
           </div>
@@ -128,9 +126,10 @@ export default async function ContactPage() {
             Share the project details.
           </h2>
           <p className="max-w-[34rem] pt-3 text-sm leading-7 text-[rgba(26,26,26,0.8)]">
-            Keep it simple: dimensions, finish preference, service type, and optional photos.
+            Keep it simple: what you need, dimensions, finish preference, and optional photos. Your formal quote will
+            come back as a professional PDF by email.
           </p>
-          <QuoteRequestForm services={services.map((s) => ({ slug: s.slug, title: s.title }))} />
+          <QuoteRequestForm />
         </div>
       </RevealOnScroll>
 

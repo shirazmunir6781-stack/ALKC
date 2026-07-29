@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export function ProjectShowcaseGallery(props: {
   projectId: string;
@@ -11,6 +11,35 @@ export function ProjectShowcaseGallery(props: {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const galleryImages = useMemo(() => props.images.filter(Boolean), [props.images]);
   const desktopImages = galleryImages.slice(0, 4);
+  const hasMultipleImages = galleryImages.length > 1;
+
+  useEffect(() => {
+    if (activeIndex === null) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setActiveIndex(null);
+      }
+      if (event.key === "ArrowRight" && hasMultipleImages) {
+        setActiveIndex((current) =>
+          current === null ? current : (current + 1) % galleryImages.length,
+        );
+      }
+      if (event.key === "ArrowLeft" && hasMultipleImages) {
+        setActiveIndex((current) =>
+          current === null ? current : (current - 1 + galleryImages.length) % galleryImages.length,
+        );
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [activeIndex, galleryImages.length, hasMultipleImages]);
 
   return (
     <>
@@ -160,25 +189,31 @@ export function ProjectShowcaseGallery(props: {
           <button
             type="button"
             aria-label="Close gallery"
-            className="absolute right-5 top-5 rounded-full border border-white/20 bg-black/20 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white"
+            className="absolute right-4 top-4 z-30 rounded-full border border-white/20 bg-black/40 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white sm:right-5 sm:top-5"
             onClick={() => setActiveIndex(null)}
           >
             Close
           </button>
 
-          <button
-            type="button"
-            aria-label="Previous image"
-            className="absolute left-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/18 bg-black/24 text-xl text-white sm:flex"
-            onClick={(event) => {
-              event.stopPropagation();
-              setActiveIndex((activeIndex - 1 + galleryImages.length) % galleryImages.length);
-            }}
-          >
-            ‹
-          </button>
+          {hasMultipleImages ? (
+            <button
+              type="button"
+              aria-label="Previous image"
+              className="absolute left-3 top-1/2 z-30 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/24 bg-black/50 text-white transition-colors hover:bg-black/70 sm:left-5"
+              onClick={(event) => {
+                event.stopPropagation();
+                setActiveIndex((current) =>
+                  current === null ? current : (current - 1 + galleryImages.length) % galleryImages.length,
+                );
+              }}
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M15 6l-6 6 6 6" />
+              </svg>
+            </button>
+          ) : null}
 
-          <div className="relative h-[82vh] w-full max-w-6xl" onClick={(event) => event.stopPropagation()}>
+          <div className="relative z-10 h-[82vh] w-full max-w-5xl" onClick={(event) => event.stopPropagation()}>
             <Image
               src={galleryImages[activeIndex]}
               alt={`${props.projectTitle} — Al Khazna Carpentry, Abu Dhabi UAE, full image ${activeIndex + 1}`}
@@ -186,19 +221,30 @@ export function ProjectShowcaseGallery(props: {
               className="object-contain"
               sizes="100vw"
             />
+            {hasMultipleImages ? (
+              <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/18 bg-black/45 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
+                {activeIndex + 1} / {galleryImages.length}
+              </div>
+            ) : null}
           </div>
 
-          <button
-            type="button"
-            aria-label="Next image"
-            className="absolute right-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/18 bg-black/24 text-xl text-white sm:flex"
-            onClick={(event) => {
-              event.stopPropagation();
-              setActiveIndex((activeIndex + 1) % galleryImages.length);
-            }}
-          >
-            ›
-          </button>
+          {hasMultipleImages ? (
+            <button
+              type="button"
+              aria-label="Next image"
+              className="absolute right-3 top-1/2 z-30 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/24 bg-black/50 text-white transition-colors hover:bg-black/70 sm:right-5"
+              onClick={(event) => {
+                event.stopPropagation();
+                setActiveIndex((current) =>
+                  current === null ? current : (current + 1) % galleryImages.length,
+                );
+              }}
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </button>
+          ) : null}
         </div>
       ) : null}
     </>

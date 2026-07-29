@@ -1,8 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
-
-type ServiceOption = { slug: string; title: string };
+import { useState } from "react";
 
 type SubmitState =
   | { status: "idle" }
@@ -10,10 +8,8 @@ type SubmitState =
   | { status: "success" }
   | { status: "error"; message: string };
 
-export function QuoteRequestForm({ services }: { services: ServiceOption[] }) {
+export function QuoteRequestForm() {
   const [state, setState] = useState<SubmitState>({ status: "idle" });
-
-  const defaultService = useMemo(() => services[0]?.title ?? "Service", [services]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -40,8 +36,11 @@ export function QuoteRequestForm({ services }: { services: ServiceOption[] }) {
       }
 
       const res = await fetch("/api/quote", { method: "POST", body: fd });
+      const body = (await res.json().catch(() => null)) as
+        | { error?: string; warning?: string }
+        | null;
+
       if (!res.ok) {
-        const body = (await res.json().catch(() => null)) as { error?: string } | null;
         setState({ status: "error", message: body?.error ?? "Submission failed." });
         return;
       }
@@ -68,6 +67,19 @@ export function QuoteRequestForm({ services }: { services: ServiceOption[] }) {
         </label>
 
         <label className="space-y-2">
+          <div className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--color-accent)]">Email</div>
+          <input
+            name="email"
+            type="email"
+            required
+            className="h-12 w-full border border-[rgba(191,160,106,0.26)] bg-[rgba(255,255,255,0.68)] px-4 text-sm text-[var(--color-text)] outline-none transition-colors focus:border-[var(--color-accent)]"
+            placeholder="you@email.com"
+          />
+        </label>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <label className="space-y-2">
           <div className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--color-accent)]">Phone</div>
           <input
             name="phone"
@@ -76,25 +88,6 @@ export function QuoteRequestForm({ services }: { services: ServiceOption[] }) {
             className="h-12 w-full border border-[rgba(191,160,106,0.26)] bg-[rgba(255,255,255,0.68)] px-4 text-sm text-[var(--color-text)] outline-none transition-colors focus:border-[var(--color-accent)]"
             placeholder="+971..."
           />
-        </label>
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <label className="space-y-2">
-          <div className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--color-accent)]">
-            Service
-          </div>
-          <select
-            name="service"
-            defaultValue={defaultService}
-            className="h-12 w-full border border-[rgba(191,160,106,0.26)] bg-[rgba(255,255,255,0.68)] px-4 text-sm text-[var(--color-text)] outline-none transition-colors focus:border-[var(--color-accent)]"
-          >
-            {services.map((s) => (
-              <option key={s.slug} value={s.title}>
-                {s.title}
-              </option>
-            ))}
-          </select>
         </label>
 
         <label className="space-y-2">
@@ -119,7 +112,7 @@ export function QuoteRequestForm({ services }: { services: ServiceOption[] }) {
           minLength={10}
           rows={5}
           className="w-full border border-[rgba(191,160,106,0.26)] bg-[rgba(255,255,255,0.68)] px-4 py-3 text-sm leading-6 text-[var(--color-text)] outline-none transition-colors focus:border-[var(--color-accent)]"
-          placeholder="Tell us what you need, sizes, finish preference, and timeline."
+          placeholder="Tell us what you need — one or more services, sizes, finish preference, and timeline."
         />
       </label>
 
@@ -139,7 +132,7 @@ export function QuoteRequestForm({ services }: { services: ServiceOption[] }) {
         />
       </label>
 
-      <div className="mb-[-4px] flex flex-col gap-3 pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
           disabled={state.status === "submitting"}

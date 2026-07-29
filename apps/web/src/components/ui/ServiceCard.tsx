@@ -4,6 +4,7 @@ import type { Service } from "@/content/services";
 
 export function ServiceCard({ service }: { service: Service }) {
   const previewImage = service.previewImage ?? service.heroImage;
+  const imagePositionClass = service.slug === "pergolas" ? "object-top" : "object-center";
 
   return (
     <Link
@@ -19,7 +20,7 @@ export function ServiceCard({ service }: { service: Service }) {
             src={previewImage}
             alt={service.seoDescription}
             fill
-            className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+            className={`object-cover ${imagePositionClass} transition-transform duration-500 group-hover:scale-[1.04]`}
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
           />
         </div>
